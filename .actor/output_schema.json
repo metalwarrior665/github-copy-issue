@@ -1,0 +1,13 @@
+{
+	"actorOutputSchemaVersion": 1,
+	"title": "Copy GitHub Issue output",
+	"description": "Copies one GitHub issue (title, body, labels) into each target repository. The created issues are not stored; their URLs are only printed to the run log. When `checkForDuplicates` is enabled, the open issues loaded from the target repositories for the duplicate-title check are saved to the default dataset.",
+	"properties": {
+		"results": {
+			"type": "string",
+			"title": "Open issues in target repositories",
+			"description": "Filled only when `checkForDuplicates` is true (the default). One item per open issue (GitHub also returns open pull requests here) found in each target repository, as the raw GitHub REST API issue object from `GET /repos/{owner}/{repo}/issues`, with fields such as `id`, `number`, `title`, `html_url`, `state`, `body`, `labels`, `user`, `created_at`, `updated_at` and `pull_request` (present for pull requests). Items do not indicate which issues were created by this run; empty when duplicate checking is disabled.",
+			"template": "{{links.apiDefaultDatasetUrl}}/items"
+		}
+	}
+}
